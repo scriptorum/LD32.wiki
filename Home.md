@@ -3,6 +3,7 @@ I'm using this as a space to document the weird things that happened while I was
 ### Flaxen
 * I added a Size component to a bitmap text entity and the text appeared upside down! Not sure what that was about.
 * [REPORTED] Monospaced bitmap text could not determine the space width.
+* On flash bitmap text I'm omitting several =0 parameters and getting "Cannot skip non-nullable argument", but I don't get this as an error targetting Mac. More importantly, why? It's not null, I'm assigning 0 by default. :(
 
 ### Haxe Sublime Package
  * This thing just doesn't want to work consistently. I had it working last week. It has trouble finding the Project file, the hotkey fails to trigger the build list, and when it is working the lookups have an annoying delay to them. Harumph.
