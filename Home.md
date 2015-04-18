@@ -7,6 +7,7 @@ I'm using this as a space to document the weird things that happened while I was
 * In putting together nested component sets I'm realizing I have a inconsistencies about where I need strings and where I need the object that the string represents. For example, addSet() wants a component set, whereas it feels more natural to supply a set name in this case. Hrm. Ah nevermind, that's a weird way of reporting that I have the wrong enum value for the VerticalTextAlign field.
 * An addComponents(Array) would be nice!
 * I'd like to dump entities to console by default.
+* You can do some neat stuff by sharing transform components and then position sub entities using Offset, but it's very limiting. Flaxen really needs a more robust solution for cascading transforms.
 
 ### Haxe Sublime Package
  * This thing just doesn't want to work consistently. I had it working last week. It has trouble finding the Project file, the hotkey fails to trigger the build list, and when it is working the lookups have an annoying delay to them. Harumph.
