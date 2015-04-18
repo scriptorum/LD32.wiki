@@ -1,0 +1,12 @@
+I'm using this as a space to document the weird things that happened while I was doing LD32. Not like spacecraft landing or anything, just bugs with Flaxen and such.
+
+### Flaxen
+* I added a Size component to a bitmap text entity and the text appeared upside down! Not sure what that was about.
+* [REPORTED] Monospaced bitmap text could not determine the space width.
+
+### Haxe Sublime Package
+ * This thing just doesn't want to work consistently. I had it working last week. It has trouble finding the Project file, the hotkey fails to trigger the build list, and when it is working the lookups have an annoying delay to them. Harumph.
+
+### Haxe
+ * I was getting these weird messages every time I ran Haxe inside Sublime or ran neko on the command-line, complaints about the Z3ta+2 audio unit. That's a synthesizer plug-in I use in Renoise. I had recently installed it and never got this error, let alone while I was doing other things unrelated to it. I guess lime/OpenAL makes a review of plug-ins at startup, although that's silly to me. The error was regarding the AU's Info.Plist. It didn't seem to like the AudioComponents section. After some searching, I got the feeling this had something to do with a change in the plist format over time, and I removed the unhappy section. The messages went away and Z3ta+2 still works.
+ * Neko has become slooooow. Not sure what's going on.
