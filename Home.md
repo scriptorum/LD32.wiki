@@ -6,6 +6,7 @@ I'm using this as a space to document the weird things that happened while I was
 * On flash bitmap text I'm omitting several =0 parameters and getting "Cannot skip non-nullable argument", but I don't get this as an error targetting Mac. More importantly, why? It's not null, I'm assigning 0 by default. :(
 * In putting together nested component sets I'm realizing I have a inconsistencies about where I need strings and where I need the object that the string represents. For example, addSet() wants a component set, whereas it feels more natural to supply a set name in this case. Hrm. Ah nevermind, that's a weird way of reporting that I have the wrong enum value for the VerticalTextAlign field.
 * An addComponents(Array) would be nice!
+* I'd like to dump entities to console by default.
 
 ### Haxe Sublime Package
  * This thing just doesn't want to work consistently. I had it working last week. It has trouble finding the Project file, the hotkey fails to trigger the build list, and when it is working the lookups have an annoying delay to them. Harumph.
