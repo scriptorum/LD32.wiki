@@ -8,6 +8,8 @@ I'm using this as a space to document the weird things that happened while I was
 * An addComponents(Array) would be nice!
 * I'd like to dump entities to console by default.
 * You can do some neat stuff by sharing transform components and then position sub entities using Offset, but it's very limiting. Flaxen really needs a more robust solution for cascading transforms.
+* Some images were arbitrarily not displaying on the Mac target. I can't roll back to HaxePunk 2.5.3 without also rolling back OpenFL and Lime, and in any case I'm not willing to spend that effort. I'll just focus on the Flash target for now.
+* Neko targets puke with an `Invalid field access : length` if you try to assign a number to a String by casting it. Weird.
 
 ### Haxe Sublime Package
  * This thing just doesn't want to work consistently. I had it working last week. It has trouble finding the Project file, the hotkey fails to trigger the build list, and when it is working the lookups have an annoying delay to them. Harumph.
