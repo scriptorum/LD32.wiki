@@ -12,6 +12,7 @@ I'm using this as a space to document the weird things that happened while I was
 * Tweens and ActionQueues do not integrate nicely. For example, if you create a new Tween with `f.newTween`, then create an action queue `f.newActionQueue().waitForProperty(tween, "complete", true)...` the tween may be destroyed before the actionQueue can process it. Technically that will still work because the tween object can exists beyond the life of its Entity, but its nonintuitive and weird. Consider adding better Tween integration, say with `aq.addTween` that automatically waits for it and cleans it up. 
 * What if an action that creates an object is needed by the next action?
 * Tweens are not useful if you want to start and end at the same place, say a wobble or a shake. You have to set up a back and forth loop, and then stop after one loop. Not intuitive. Tweens are also not easy to connive into continuous clockwise rotations (unless you like your rotation angle getting ever larger and larger).
+* Instead of demandEntity, maybe use getSingleton? Just assume that if you're calling it a singleton, there should be exactly one and if there isn't that's an error.
 
 ### Haxe Sublime Package
  * This thing just doesn't want to work consistently. I had it working last week. It has trouble finding the Project file, the hotkey fails to trigger the build list, and when it is working the lookups have an annoying delay to them. Harumph.
