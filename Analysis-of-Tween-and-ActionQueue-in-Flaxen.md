@@ -37,7 +37,33 @@ This changes several things:
 * The removeEntity() call no longer needs Ash to be passed in. We can assume that newActionQueue() can handle this for us.
 * addCallback() has been replaced with just call(). This further tweaks the nomenclature to be the list of actions, instead of commands to modify the list.
 
-The tween integration is nicer, but it opens up the door to other integrations. For example, `.sound()` ... how far do you want to take it? And many integrations need to be waited on, usually with `waitForProperty(prop, "complete", true)``.
+The tween integration is nicer, but it opens up the door to other integrations. For example, `.sound()` ... how far do you want to take it? And many integrations need to be waited on, usually with `waitForProperty(prop, "complete", true)``. Perhaps add commands for automatically wrapping components into entities and performing management on that entity. Consider this interface:
 
 ```haxe
+interface Completable
+{
+  var complete:Bool;
+}
 ```
+
+Then Tween implements Completable, so we can add this to the ActionQueue API:
+
+```haxe
+public function wrap(component:Completable, waitForIt = false): ActionQueue { ... }
+```
+
+This reworks our example as follows:
+
+```haxe
+	.wrap(new Tween(e.get(Position), { x:88, y:292 }, speed))
+	.wrap(new Tween(e.get(Scale), { x:0.1, y:0.1 }, speed), true)
+```
+
+Both commands create entities to hold their tweens, and both entities are removed when their tween's "complete" flag goes true. The difference is the second entity holds up the action queue until this happens. The nomenclature for wrap could be further enhanced by adding it to the Flaxen object. Flaxen's version would always run asynchronously, and always destroy itself.
+
+```haxe
+public function toEntity(component:Dynamic): Flaxen { ... }
+public function wrap(component:Completable): Flaxen { ... }
+```
+
+The first form puts any object into an entity, so ``` f.toEntity(new X())` is equivalent to `f.newEntity().add(new X())`. The second form only works on completable entities, and removes the entity when the complete flag of the component goes true.
