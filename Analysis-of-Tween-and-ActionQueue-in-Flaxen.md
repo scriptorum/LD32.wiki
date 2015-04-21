@@ -49,7 +49,7 @@ interface Completable
 Then Tween implements Completable, so we can add this to the ActionQueue API:
 
 ```haxe
-public function wrapComponent(component:Completable, waitForIt = false): ActionQueue { ... }
+public function wrap(component:Completable, waitForIt = false): ActionQueue { ... }
 ```
 
 This reworks our example as follows:
@@ -65,5 +65,16 @@ Both commands create entities to hold their tweens, and both entities are remove
 public function addWrapper(component:Dynamic): Entity { ... }
 ```
 
-However `f.addWrapper(new X());` is barely shorter than `f.newEntity().add(new X());`.
+However `f.addWrapper(new X());` is barely shorter than `f.newEntity().add(new X());`. Also people might find it confusing at Flaxen.addWrapper works on any components, but ActionQueue.wrap only works on completable components. In that case, we can omit the wrap(c,Bool) version and replace it thusly:
 
+```haxe
+public function wrap(component:Dynamic): ActionQueue { ... } // or addWrapper
+public function waitForWrap(component:Completable): ActionQueue { ... } // or waitForWrapper
+```
+
+I have my reservations with this nomenclature but it could also be extended to:
+
+```haxe
+public function call(Void -> Void): ActionQueue { ... }
+public function waitForCall(Void -> Bool): ActionQueue { ... }
+```
