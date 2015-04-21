@@ -78,3 +78,6 @@ I have my reservations with this nomenclature but it could also be extended to:
 public function call(Void -> Void): ActionQueue { ... }
 public function waitForCall(Void -> Bool): ActionQueue { ... }
 ```
+
+And given the profusion of "waits" perhaps renaming delay to wait is also in order.
+
