@@ -49,7 +49,7 @@ interface Completable
 Then Tween implements Completable, so we can add this to the ActionQueue API:
 
 ```haxe
-public function wrap(component:Completable, waitForIt = false): ActionQueue { ... }
+public function wrapComponent(component:Completable, waitForIt = false): ActionQueue { ... }
 ```
 
 This reworks our example as follows:
@@ -59,11 +59,11 @@ This reworks our example as follows:
 	.wrap(new Tween(e.get(Scale), { x:0.1, y:0.1 }, speed), true)
 ```
 
-Both commands create entities to hold their tweens, and both entities are removed when their tween's "complete" flag goes true. The difference is the second entity holds up the action queue until this happens. The nomenclature for wrap could be further enhanced by adding it to the Flaxen object. Flaxen's version would always run asynchronously, and always destroy itself.
+Both commands create entities to hold their tweens, and both entities are removed when their tween's "complete" flag goes true. The difference is the second entity holds up the action queue until this happens. The nomenclature for wrap could be further enhanced by adding it to the Flaxen object. Flaxen's version would always run asynchronously, and always destroy itself:
 
 ```haxe
-public function toEntity(component:Dynamic): Flaxen { ... }
-public function wrap(component:Completable): Flaxen { ... }
+public function addWrapper(component:Dynamic): Entity { ... }
 ```
 
-The first form puts any object into an entity, so ``` f.toEntity(new X())` is equivalent to `f.newEntity().add(new X())`. The second form only works on completable entities, and removes the entity when the complete flag of the component goes true.
+However `f.addWrapper(new X());` is barely shorter than `f.newEntity().add(new X());`.
+
